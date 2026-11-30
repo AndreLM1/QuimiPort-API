@@ -1,0 +1,5 @@
+export enum PerfilDeUsuario {
+    ADMINISTRADOR = "ADMINISTRADOR",
+    OPERADOR = "OPERADOR",
+    DESPACHANTE = "DESPACHANTE"
+}
