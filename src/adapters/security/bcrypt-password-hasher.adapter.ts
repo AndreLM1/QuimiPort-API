@@ -1,9 +1,9 @@
 import type { PasswordHasher } from "@/application/ports/out/password-hasher-repository.js"
 import { SenhaHash } from "@/domain/object-values/senha-hash.object.value.js";
 import bcrypt from "bcrypt"
+import { BcryptErrorValidation } from "@/adapters/security/error/bcrypt-password-hasher.error.js"
 
 export class BcryptPasswordHasherAdapter implements PasswordHasher {
-
     private readonly saltRounds: number;
 
     constructor() {
@@ -15,6 +15,13 @@ export class BcryptPasswordHasherAdapter implements PasswordHasher {
     }
 
     async comparar(senha: string, senhaHash: SenhaHash): Promise<boolean> {
-        return await bcrypt.compare(senha, senhaHash.acessarSenha)
+        
+        const senhaComparada = await bcrypt.compare(senha, senhaHash.acessarSenha)
+
+        if(!senhaComparada){
+            throw new BcryptErrorValidation("Senha errada");
+        };
+
+        return senhaComparada;
     }
 }
