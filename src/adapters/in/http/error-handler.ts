@@ -34,9 +34,6 @@ export function registerErrorHandler(app: FastifyInstance) {
             });
         }
 
-
-        console.log(error);
-
         return reply.code(500).send({
             code: "INTERNAL_SERVER_ERROR",
             message: "Erro interno do servidor"
