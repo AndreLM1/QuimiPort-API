@@ -1,14 +1,13 @@
 import type { UserRepository } from "@/application/ports/out/user-repository.js"
 import type { InputRegistrarUsuarioDto } from "@/application/dtos/registrar-usuario.dto.js"
 import { Usuario } from "@/domain/entities/usuario.js"
-import { DomainValidationError } from "@/domain/errors/domain-validation.error.js";
 import { PermissionForbiddenError, SystemErrors } from "@/application/errors/system-errors.js"
 import { ResourceNotFoundError } from "@/application/errors/resource-not-found.error.js";
 import type { PasswordHasher } from "@/application/ports/out/password-hasher-repository.js";
 import { PerfilDeUsuario } from "@/domain/enums/perfil-de-usuario.enum.js";
 
 export class RegistrarUsuarioUseCase {
-    constructor(private userRepository: UserRepository, private passwordHasher: PasswordHasher) { }
+    constructor(private readonly userRepository: UserRepository, private readonly passwordHasher: PasswordHasher) { }
 
     async execute(input: InputRegistrarUsuarioDto): Promise<Usuario> {
 
@@ -22,15 +21,28 @@ export class RegistrarUsuarioUseCase {
                 message: `Usuário  com ID ${input.idSolicitante} não encontrado`
             }, "ResourceNotFoundError");
         }
-        if (solicitante.perfil !== PerfilDeUsuario.ADMINISTRADOR) {
-            throw new PermissionForbiddenError(
-                {
-                    code: "USUARIO_SEM_PERMISSAO",
-                    field: "perfil",
-                    message: "Somente adminstradores podem registrar usuarios"
-                }, "Não foi possível registrar o usuário"
-            );
+        if (input.perfil === PerfilDeUsuario.DESPACHANTE) {
+            if (solicitante.perfil === PerfilDeUsuario.DESPACHANTE) {
+                throw new PermissionForbiddenError(
+                    {
+                        code: "USUARIO_SEM_PERMISSAO",
+                        field: "perfil",
+                        message: "Somente adminstradores ou operadores podem registrar despachantes"
+                    }, "Não foi possível registrar o usuário"
+                );
+            }
+        } else {
+            if (solicitante.perfil !== PerfilDeUsuario.ADMINISTRADOR) {
+                throw new PermissionForbiddenError(
+                    {
+                        code: "USUARIO_SEM_PERMISSAO",
+                        field: "perfil",
+                        message: "Somente adminstradores podem registrar usuarios"
+                    }, "Não foi possível registrar o usuário"
+                );
+            }
         }
+
 
 
         // ==============================================================================
