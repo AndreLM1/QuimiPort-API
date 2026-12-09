@@ -29,7 +29,6 @@ export function registerErrorHandler(app) {
                 message: error.message
             });
         }
-        console.log(error);
         return reply.code(500).send({
             code: "INTERNAL_SERVER_ERROR",
             message: "Erro interno do servidor"
