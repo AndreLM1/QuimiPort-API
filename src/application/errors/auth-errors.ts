@@ -1,19 +1,19 @@
-import type  { AuthError } from "@/application/errors/auth-interface.errors.js"
+import type  { GeneralErrorInterface } from "@/application/errors/interface.errors.js"
 
 export class InvalidTokenError extends Error {
-    constructor(public readonly violations: AuthError, message: string) {
+    constructor(public readonly violations: GeneralErrorInterface, message: string) {
         super(message);
         this.name = "AuthenticationError"
     }
 }
 export class InactiveTokenError extends Error {
-    constructor(public readonly violations: AuthError, message: string) {
+    constructor(public readonly violations: GeneralErrorInterface, message: string) {
         super(message);
         this.name = "AuthenticationError"
     }
 }
 export class ExpiredTokenError extends Error {
-    constructor(public readonly violations: AuthError, message: string) {
+    constructor(public readonly violations: GeneralErrorInterface, message: string) {
         super(message);
         this.name = "AuthenticationError"
     }
