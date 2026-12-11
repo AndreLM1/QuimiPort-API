@@ -1,6 +1,7 @@
 import type { TokenGenerator } from "@/application/ports/out/token-generator-repository.js"
 import type { PerfilDeUsuario } from "@/domain/enums/perfil-de-usuario.enum.js"
 import jwt, { type SignOptions } from "jsonwebtoken"
+import "dotenv/config";
 
 export class JwtTokenGeneratorAdapter implements TokenGenerator {
 
