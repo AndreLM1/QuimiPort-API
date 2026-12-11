@@ -1,4 +1,4 @@
-export interface InputAutenticarUsuario{
+export interface AutenticarUsuarioRequestDto{
     login: string;
     senha: string;
 };

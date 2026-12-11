@@ -5,4 +5,4 @@ export interface PasswordHasher{
     hash(senha: string): Promise<SenhaHash>;
     // Método para comparar a senha recebida com a recuperada 
     comparar( senha: string, senhaHash:SenhaHash): Promise<boolean>
-}
+};
